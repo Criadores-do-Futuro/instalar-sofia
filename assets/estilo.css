@@ -118,6 +118,23 @@ main.largo, main.largo ~ footer { max-width: 880px; }
 .app-logo img { width: 30px; height: 30px; }
 .app-nome { margin: 0; font-family: "Federo", Georgia, serif; font-weight: 400; font-size: 30px; color: var(--creme-forte); }
 .app .depois { margin: -4px 4px 4px; }
+.app .botao + .depois { margin-top: 0; }
+/* Os passos depois do clique, numerados em bolinhas creme. */
+.passos { list-style: none; counter-reset: passo; margin: 0; padding: 0; display: grid; gap: 8px; }
+.passos li { counter-increment: passo; font-size: 16px; line-height: 26px; color: var(--creme-forte); }
+.passos li::before {
+  content: counter(passo);
+  display: inline-grid;
+  vertical-align: middle;
+  margin-right: 10px;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--creme);
+  color: var(--roxo-escuro);
+  font-family: "Silkscreen", ui-monospace, monospace;
+  font-size: 13px;
+  place-items: center;
+}
 .botao.secundario {
   background: transparent;
   color: var(--creme-forte);
