@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instale a Sofia</title>
+  <meta name="description" content="Instale a Sofia, a mentora de roteiro para vídeo curto, no Claude ou no ChatGPT com um clique.">
+  <meta property="og:title" content="Instale a Sofia">
+  <meta property="og:description" content="A mentora de roteiro para vídeo curto, dentro do Claude ou do ChatGPT que você já usa.">
+  <meta property="og:image" content="../assets/banner-desktop.webp">
+  <meta name="theme-color" content="#67244d">
+  <link rel="icon" href="../assets/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Silkscreen&display=swap">
+  <link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+  <picture class="banner">
+    <source media="(max-width: 640px)" srcset="../assets/banner-mobile.webp">
+    <img src="../assets/banner-desktop.webp" alt="Academia Criadores do Futuro" width="1600" height="604">
+  </picture>
+
+  <main>
+    <span class="etiqueta">Sofia · Português</span>
+    <h1>Instale a Sofia</h1>
+    <p class="frase">A mentora de roteiro para vídeo curto. Ela funciona dentro do Claude ou do ChatGPT que você já usa.</p>
+
+    <div class="botoes">
+      <div>
+        <a class="botao" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-br" target="_blank" rel="noopener noreferrer">Instalar no Claude</a>
+        <p class="depois">Abre a tela do Claude já preenchida. Clique em Sincronizar.</p>
+      </div>
+      <div>
+        <a class="botao" href="codex://new?prompt=Adicione%20o%20marketplace%20Criadores-do-Futuro%2Fsofia-plugins%20e%20instale%20a%20sofia-br%40sofia-plugins.%20Depois%20me%20diga%20a%20vers%C3%A3o%20instalada.">Instalar no ChatGPT</a>
+        <p class="depois">Abre o Codex no app do ChatGPT com o pedido escrito. Aperte Enter.</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Se algo falhar</summary>
+
+      <h2>No Claude, pelo menu</h2>
+      <p>Abra Personalizar › Plugins, clique em Adicionar e escolha Adicionar marketplace. Cole o endereço abaixo e instale a sofia-br.</p>
+      <div class="comando"><code>Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+
+      <h2>No Claude Code (terminal)</h2>
+      <div class="comando"><code>claude plugin marketplace add Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+      <div class="comando"><code>claude plugin install sofia-br@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+
+      <h2>No Codex (terminal)</h2>
+      <div class="comando"><code>codex plugin marketplace add Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+      <div class="comando"><code>codex plugin add sofia-br@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+    </details>
+  </main>
+
+  <footer>
+    Sofia é um produto da Academia Criadores do Futuro · <a href="https://plataforma.academiacriadoresdofuturo.com.br/sofia">Sobre, privacidade e termos</a> · <a href="../">Outros idiomas</a>
+  </footer>
+  <script src="../assets/copiar.js"></script>
+</body>
+</html>
