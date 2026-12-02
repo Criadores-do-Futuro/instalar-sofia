@@ -94,6 +94,45 @@ h1 {
 
 .depois { margin: 8px 4px 0; font-size: 15px; color: var(--creme-apagado); }
 
+/* Um cartão por app, com o logo e os dois jeitos de instalar. */
+main.largo, main.largo ~ footer { max-width: 880px; }
+.em-breve { font-family: "Silkscreen", ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; background: var(--creme-apagado); color: var(--roxo-escuro); padding: 2px 6px; border-radius: 4px; }
+.escolha { margin: 0 0 14px; font-family: "Silkscreen", ui-monospace, monospace; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--creme-apagado); }
+.apps { display: grid; gap: 20px; }
+@media (min-width: 720px) { .apps { grid-template-columns: 1fr 1fr; } }
+.app {
+  background: var(--roxo-escuro);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.app-topo { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+.app-logo {
+  width: 52px; height: 52px; flex: none;
+  border-radius: 14px;
+  background: var(--creme-forte);
+  display: grid; place-items: center;
+}
+.app-logo img { width: 30px; height: 30px; }
+.app-nome { margin: 0; font-family: "Federo", Georgia, serif; font-weight: 400; font-size: 30px; color: var(--creme-forte); }
+.app .depois { margin: -4px 4px 4px; }
+.botao.secundario {
+  background: transparent;
+  color: var(--creme-forte);
+  border-color: var(--creme);
+  box-shadow: none;
+  font-size: 18px;
+  min-height: 52px;
+}
+.botao.secundario:hover { background: rgba(236, 223, 196, 0.12); }
+details.aviso { margin: 0; border: 0; padding: 0; }
+details.aviso > summary { list-style: none; cursor: pointer; }
+details.aviso > summary::-webkit-details-marker { display: none; }
+details.aviso p { margin: 10px 4px 0; font-size: 15px; color: var(--creme); }
+details.aviso a { color: var(--creme-forte); font-weight: 700; }
+
 details {
   margin-top: 40px;
   border-top: 1px solid rgba(236, 223, 196, 0.25);
