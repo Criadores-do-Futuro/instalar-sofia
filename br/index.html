@@ -21,27 +21,47 @@
     <img src="../assets/banner-desktop.webp" alt="Academia Criadores do Futuro" width="1600" height="604">
   </picture>
 
-  <main>
+  <main class="largo">
     <span class="etiqueta">Sofia · Português</span>
     <h1>Instale a Sofia</h1>
     <p class="frase">A mentora de roteiro para vídeo curto. Ela funciona dentro do Claude ou do ChatGPT que você já usa.</p>
 
-    <div class="botoes">
-      <div>
-        <a class="botao" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-br" target="_blank" rel="noopener noreferrer">Instalar no Claude</a>
-        <p class="depois">Abre a tela do Claude já preenchida. Clique em Sincronizar.</p>
-      </div>
-      <div>
-        <a class="botao" href="codex://new?prompt=Adicione%20o%20marketplace%20Criadores-do-Futuro%2Fsofia-plugins%20e%20instale%20a%20sofia-br%40sofia-plugins.%20Depois%20me%20diga%20a%20vers%C3%A3o%20instalada.">Instalar no ChatGPT</a>
-        <p class="depois">Abre o Codex no app do ChatGPT com o pedido escrito. Aperte Enter.</p>
-      </div>
+    <p class="escolha">Escolha onde instalar</p>
+    <div class="apps">
+      <section class="app" aria-labelledby="app-claude">
+        <div class="app-topo">
+          <span class="app-logo"><img src="../assets/logo-claude.svg" alt="" width="30" height="30"></span>
+          <h2 class="app-nome" id="app-claude">Claude</h2>
+        </div>
+        <a class="botao" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-br" target="_blank" rel="noopener noreferrer">No app</a>
+        <a class="botao secundario" href="https://claude.ai/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-br" target="_blank" rel="noopener noreferrer">No navegador</a>
+        <p class="depois">Na tela que abrir:</p>
+        <ol class="passos">
+          <li>Clique em <strong>Sync</strong></li>
+          <li>Clique na <strong>Sofia</strong></li>
+          <li>Clique em <strong>Adicionar</strong></li>
+        </ol>
+      </section>
+
+      <section class="app" aria-labelledby="app-chatgpt">
+        <div class="app-topo">
+          <span class="app-logo"><img src="../assets/logo-openai.svg" alt="" width="30" height="30"></span>
+          <h2 class="app-nome" id="app-chatgpt">ChatGPT</h2>
+        </div>
+        <a class="botao" href="codex://new?prompt=Adicione%20o%20marketplace%20Criadores-do-Futuro%2Fsofia-plugins%20e%20instale%20a%20sofia-br%40sofia-plugins.%20Depois%20me%20diga%20a%20vers%C3%A3o%20instalada.">No app</a>
+        <p class="depois">Abre o Codex no app do ChatGPT no computador, com o pedido escrito. Aperte Enter.</p>
+        <details class="aviso">
+          <summary class="botao secundario">No navegador <span class="em-breve">Em breve</span></summary>
+          <p>No chatgpt.com a Sofia ainda não aparece para instalar. Ela chega lá quando for publicada na loja de plugins da OpenAI. Por enquanto, instale pelo app do ChatGPT no computador. <a href="https://chatgpt.com/download" target="_blank" rel="noopener noreferrer">Baixar o app do ChatGPT</a></p>
+        </details>
+      </section>
     </div>
 
     <details>
       <summary>Se algo falhar</summary>
 
       <h2>No Claude, pelo menu</h2>
-      <p>Abra Personalizar › Plugins, clique em Adicionar e escolha Adicionar marketplace. Cole o endereço abaixo e instale a sofia-br.</p>
+      <p>Abra Personalizar › Plugins, clique em Adicionar e escolha Adicionar marketplace. Cole o endereço abaixo e clique em Sync. Depois clique na Sofia e em Adicionar.</p>
       <div class="comando"><code>Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
 
       <h2>No Claude Code (terminal)</h2>
