@@ -149,7 +149,8 @@ main.largo, main.largo ~ footer { max-width: 880px; }
 
 /* No cartão do ChatGPT: o aviso de que o endereço foi copiado, e a caixa para copiar de novo. */
 .copiado-aviso { margin: -4px 4px 0; font-size: 15px; font-weight: 700; color: var(--foco); }
-.copiado-aviso:empty { display: none; }
+/* Vazio, some da tela mas fica para o leitor de tela: com display:none a primeira confirmação não seria anunciada. */
+.copiado-aviso:empty { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .app .comando { background: var(--roxo); margin: 0; }
 .app .depois a { color: var(--creme-forte); font-weight: 700; }
 
