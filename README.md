@@ -27,18 +27,19 @@ Os plugins vêm do marketplace público [`Criadores-do-Futuro/sofia-plugins`](ht
 
 ## O que cada botão faz
 
-Cada página tem dois cartões, um por app, com o logo e dois jeitos de instalar.
+Cada página tem dois cartões, um por app, com o logo, um guia animado e a caixa com o endereço para copiar. Todo botão de instalar também copia `Criadores-do-Futuro/sofia-plugins` no mesmo clique, mostra a confirmação e recomeça o guia daquele app do passo 1.
 
 | Cartão | Botão | Endereço | O que a pessoa faz |
 |---|---|---|---|
-| Claude | No app | `https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&plugin=sofia-xx` | O app do Claude no computador abre a tela já preenchida. Clica em Sync, depois na Sofia e em Adicionar. |
-| Claude | No navegador | `https://claude.ai/customize/plugins/new?marketplace=...&plugin=sofia-xx` | O mesmo, no claude.ai. Clica em Sync, depois na Sofia e em Adicionar. |
-| ChatGPT | No app | `codex://new?prompt=...` | O Codex abre no app do ChatGPT no computador, com o pedido de instalação escrito. Aperta Enter. |
-| ChatGPT | No navegador | (sem link) | Mostra "Em breve" e explica que no chatgpt.com a Sofia só aparece depois de publicada na loja de plugins da OpenAI, com o link para baixar o app. |
+| Claude | No app | `https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&plugin=sofia-xx` | O app do Claude no computador abre a tela já preenchida. Clica em Sync, depois na Sofia e em Adicionar. Se o campo vier vazio, cola o endereço que o clique copiou. |
+| Claude | No navegador | `https://claude.ai/customize/plugins/new?marketplace=...&plugin=sofia-xx` | O mesmo, no claude.ai. |
+| ChatGPT | Copiar e abrir o ChatGPT | `codex://plugins/install/sofia-xx?marketplace=sofia-plugins` | O clique copia `Criadores-do-Futuro/sofia-plugins` e abre o app do ChatGPT. A pessoa segue a animação: Plugins › Adicionar › Adicionar um marketplace, cola em Origem, clica em Adicionar marketplace e, na Sofia, em Instalar plugin. |
 
 - Os links do Claude seguem o formato que o próprio Claude usa para abrir a tela de plugins. Se o Claude mudar esse endereço, a tela abre sem o preenchimento, e o caminho manual está em "Se algo falhar".
-- Sem o app do ChatGPT instalado, o link `codex://` não abre nada. Por isso "Se algo falhar" traz os comandos do terminal.
-- **Quando a Sofia for publicada na loja da OpenAI:** troque o `<details class="aviso">` do cartão do ChatGPT por um `<a class="botao secundario">` com o link da loja, nas três páginas.
+- **Por que o ChatGPT é guiado e não preenchido:** o app do ChatGPT não tem link que adicione um marketplace (conferido na [lista oficial de links](https://learn.chatgpt.com/docs/reference/commands) e no próprio app). O `codex://plugins/install/...` abre a instalação quando o marketplace já está adicionado; quando não está, cai na página de Plugins, que é o passo 1 da animação. Pedir ao Codex por chat para instalar não funcionou nos testes.
+- **Só no app do computador:** o chatgpt.com não aceita marketplace de fora, por isso o cartão do ChatGPT não tem botão "No navegador", e sim o link para baixar o app.
+- **Os guias animados** (`assets/guia.js`) desenham a tela em SVG com os textos dos `data-*` de cada `<figure class="guia" data-guia="claude|chatgpt">`, e acendem os passos do `<ol data-guia-passos="…">` do mesmo app. No ChatGPT, os rótulos repetem os do app em pt-BR, es-419 e inglês. No Claude, o desenho segue o caminho Sync › Sofia › Adicionar (a tela de Personalizar do Claude não abre por automação, então o desenho não é cópia dela). Se um rótulo mudar no app, troque o `data-*` e o passo numerado da página. Cada guia pausa pelo botão, descansa fora da tela e, com "reduzir movimento" ligado no sistema, pula de alvo em alvo sem deslizar.
+- **Quando a Sofia for publicada na loja da OpenAI:** dá para trocar o guia por um link direto da loja, nas três páginas.
 - **Se algo falhar:** o caminho pelo menu do Claude e os comandos do Claude Code e do Codex, com botão de copiar.
 
 ## Ver as páginas antes de publicar
@@ -59,7 +60,8 @@ br/index.html         página em português
 latam/index.html      página em espanhol
 english/index.html    página em inglês
 assets/estilo.css     cores, fontes e layout (um arquivo para as três)
-assets/copiar.js      botão de copiar dos comandos
+assets/copiar.js      botões de copiar e a cópia automática dos botões de instalar
+assets/guia.js        guias animados do Claude e do ChatGPT
 assets/banner-*.webp  banner da Academia (computador e celular)
 assets/icone.png      ícone da aba
 assets/logo-*.svg     logos do Claude e da OpenAI (Simple Icons, CC0)

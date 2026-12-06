@@ -96,7 +96,6 @@ h1 {
 
 /* Um cartão por app, com o logo e os dois jeitos de instalar. */
 main.largo, main.largo ~ footer { max-width: 880px; }
-.em-breve { font-family: "Silkscreen", ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; background: var(--creme-apagado); color: var(--roxo-escuro); padding: 2px 6px; border-radius: 4px; }
 .escolha { margin: 0 0 14px; font-family: "Silkscreen", ui-monospace, monospace; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--creme-apagado); }
 .apps { display: grid; gap: 20px; }
 @media (min-width: 720px) { .apps { grid-template-columns: 1fr 1fr; } }
@@ -144,11 +143,106 @@ main.largo, main.largo ~ footer { max-width: 880px; }
   min-height: 52px;
 }
 .botao.secundario:hover { background: rgba(236, 223, 196, 0.12); }
-details.aviso { margin: 0; border: 0; padding: 0; }
-details.aviso > summary { list-style: none; cursor: pointer; }
-details.aviso > summary::-webkit-details-marker { display: none; }
-details.aviso p { margin: 10px 4px 0; font-size: 15px; color: var(--creme); }
-details.aviso a { color: var(--creme-forte); font-weight: 700; }
+.apps { align-items: start; }
+/* Sem isto, a caixa do endereço (texto que não quebra) alarga o cartão além da tela do celular. */
+.app { min-width: 0; }
+
+/* No cartão do ChatGPT: o aviso de que o endereço foi copiado, e a caixa para copiar de novo. */
+.copiado-aviso { margin: -4px 4px 0; font-size: 15px; font-weight: 700; color: var(--foco); }
+/* Vazio, some da tela mas fica para o leitor de tela: com display:none a primeira confirmação não seria anunciada. */
+.copiado-aviso:empty { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.app .comando { background: var(--roxo); margin: 0; }
+.app .depois a { color: var(--creme-forte); font-weight: 700; }
+
+/* Guias animados do Claude e do ChatGPT (assets/guia.js).
+   A ideia: uma telinha do app com um cursor que clica onde o aluno vai clicar.
+   Três recursos só: a janela, o cursor com o clique, e o anel no alvo, que acende junto com o passo numerado.
+   Ficou de fora de propósito: logo e cores do ChatGPT (a tela é um desenho, não uma cópia do app),
+   zoom de câmera, confete e digitação letra a letra, que tiram o olho do próximo clique. */
+.guia { margin: 0; }
+.guia-tela { display: block; width: 100%; height: auto; border-radius: 12px; }
+.guia-rodape { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.guia-rodape figcaption { font-size: 14px; color: var(--creme-apagado); }
+.guia-pausa {
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--creme);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--creme-forte);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.guia-pausa:hover { background: rgba(236, 223, 196, 0.12); }
+.guia-pausa:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+/* O passo que a animação está mostrando agora. */
+.passos li.agora::before { background: var(--foco); }
+
+.g-janela { fill: var(--creme-forte); stroke: var(--creme-apagado); }
+.g-lateral { fill: var(--creme); }
+.g-linha { stroke: var(--creme-apagado); }
+.g-ponto, .g-barra, .g-icone { fill: var(--creme-apagado); }
+.g-ponto-escuro { fill: var(--roxo-escuro); }
+.g-campo, .g-cartao { fill: var(--creme); stroke: var(--creme-apagado); }
+.g-cartao-sofia { stroke: var(--roxo); stroke-width: 1.5; }
+.g-texto { fill: var(--roxo-escuro); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.g-forte { font-weight: 700; }
+.g-apagado { fill: var(--roxo-claro); }
+.g-codigo { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.g-item { fill: transparent; transition: fill 0.2s cubic-bezier(.2, 0, 0, 1); }
+.guia-tela[data-tela="plugins"] .g-item { fill: var(--creme-apagado); }
+.g-item-menu { fill: var(--creme); }
+.g-caixa { fill: var(--creme-forte); stroke: var(--creme-apagado); }
+.g-veu { fill: var(--roxo-escuro); opacity: 0.4; }
+.g-entrada { fill: var(--creme); stroke: var(--creme-apagado); transition: stroke 0.2s cubic-bezier(.2, 0, 0, 1); }
+.guia-tela[data-foco="1"] .g-entrada { stroke: var(--roxo); stroke-width: 2; }
+.g-pilula rect { fill: var(--roxo-escuro); }
+.g-pilula text { fill: var(--creme-forte); }
+.g-pilula-ok rect, .g-pilula-chip rect { fill: var(--foco); }
+.g-pilula-ok text, .g-pilula-chip text { fill: var(--roxo-escuro); }
+
+/* Cada parte da tela aparece conforme o estado que o script põe no <svg>. */
+.g-cena { transition: opacity 0.3s cubic-bezier(.2, 0, 0, 1); }
+.g-plugins, .g-menu, .g-dialogo, .g-sofia, .g-instalado, .g-colado, .g-chip { opacity: 0; }
+.guia-tela[data-tela="plugins"] .g-chat { opacity: 0; }
+.guia-tela[data-tela="plugins"] .g-plugins,
+.guia-tela[data-menu="1"] .g-menu,
+.guia-tela[data-dialogo="1"] .g-dialogo,
+.guia-tela[data-sofia="1"] .g-sofia,
+.guia-tela[data-instalado="1"] .g-instalado,
+.guia-tela[data-colado="1"] .g-colado,
+.guia-tela[data-colar="1"] .g-chip { opacity: 1; }
+.guia-tela[data-sofia="1"] .g-linha1,
+.guia-tela[data-instalado="1"] .g-instalar { opacity: 0; }
+/* Só no guia do Claude: o Sync carregando, o detalhe da Sofia e o Adicionar feito. */
+.g-girando, .g-detalhe, .g-feito { opacity: 0; }
+.guia-tela[data-sync="1"] .g-girando,
+.guia-tela[data-detalhe="1"] .g-detalhe,
+.guia-tela[data-feito="1"] .g-feito { opacity: 1; }
+.guia-tela[data-feito="1"] .g-adicionar { opacity: 0; }
+.g-entrada-cheia { stroke: var(--roxo); stroke-width: 1.5; }
+.g-pilula-fundo { fill: var(--roxo-escuro); }
+.g-gira { fill: none; stroke: var(--creme-forte); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 26 12; transform-box: fill-box; transform-origin: center; animation: g-gira 0.8s linear infinite; }
+@keyframes g-gira { to { transform: rotate(360deg); } }
+
+.g-anel { fill: none; stroke: var(--roxo); stroke-width: 2.5; opacity: 0; transition: opacity 0.2s cubic-bezier(.2, 0, 0, 1); animation: g-pulso 1.1s ease-in-out infinite; }
+@keyframes g-pulso { 50% { stroke-opacity: 0.35; } }
+.g-clique { fill: none; stroke: var(--roxo); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.g-clique.ativo { animation: g-clique 0.45s cubic-bezier(.2, 0, 0, 1); }
+@keyframes g-clique { from { opacity: 0.9; transform: scale(0.3); } to { opacity: 0; transform: scale(1.6); } }
+.g-cursor { transition: transform 0.7s cubic-bezier(.2, 0, 0, 1); }
+.g-cursor.sem-transicao { transition: none; }
+.g-seta { fill: var(--roxo-escuro); stroke: var(--creme-forte); stroke-width: 1.2; stroke-linejoin: round; }
+
+/* Sem movimento: o cursor pula de alvo em alvo, sem deslizar, sem pulsar e sem a onda do clique. */
+@media (prefers-reduced-motion: reduce) {
+  .g-cursor, .g-cena, .g-item, .g-entrada, .g-anel { transition: none; }
+  .g-anel, .g-clique.ativo, .g-gira { animation: none; }
+}
 
 details {
   margin-top: 40px;
@@ -185,7 +279,7 @@ details p { font-size: 15px; margin: 0 0 8px; color: var(--creme-apagado); }
 }
 .copiar {
   flex: none;
-  min-height: 40px;
+  min-height: 44px;
   min-width: 72px;
   border: 0;
   border-radius: 8px;
