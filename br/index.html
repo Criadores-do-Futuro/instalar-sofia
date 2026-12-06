@@ -33,14 +33,21 @@
           <span class="app-logo"><img src="../assets/logo-claude.svg" alt="" width="30" height="30"></span>
           <h2 class="app-nome" id="app-claude">Claude</h2>
         </div>
-        <a class="botao" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-br" target="_blank" rel="noopener noreferrer">No app</a>
-        <a class="botao secundario" href="https://claude.ai/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-br" target="_blank" rel="noopener noreferrer">No navegador</a>
-        <p class="depois">Na tela que abrir:</p>
-        <ol class="passos">
+        <a class="botao" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-br" target="_blank" rel="noopener noreferrer" data-copiar="Criadores-do-Futuro/sofia-plugins" data-aviso="aviso-claude" data-guia="claude">No app</a>
+        <a class="botao secundario" href="https://claude.ai/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-br" target="_blank" rel="noopener noreferrer" data-copiar="Criadores-do-Futuro/sofia-plugins" data-aviso="aviso-claude" data-guia="claude">No navegador</a>
+        <p class="copiado-aviso" id="aviso-claude" role="status" data-texto="Endereço copiado. Se o campo abrir vazio, é só colar."></p>
+        <figure class="guia" data-guia="claude"
+          data-descricao="Animação do Claude: a janela abre com o endereço preenchido; clique em Sync, depois na Sofia e em Adicionar."
+          data-plugins="Plugins" data-titulo="Adicionar marketplace" data-endereco="Criadores-do-Futuro/sofia-plugins"
+          data-sync="Sync" data-cancelar="Cancelar" data-adicionar="Adicionar" data-feito="Pronto"
+          data-legenda="Assim fica no Claude" data-pausar="Pausar" data-continuar="Continuar"></figure>
+        <ol class="passos" data-guia-passos="claude">
           <li>Clique em <strong>Sync</strong></li>
           <li>Clique na <strong>Sofia</strong></li>
           <li>Clique em <strong>Adicionar</strong></li>
         </ol>
+        <p class="depois">O endereço, se o campo abrir vazio:</p>
+        <div class="comando"><code>Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
       </section>
 
       <section class="app" aria-labelledby="app-chatgpt">
@@ -48,12 +55,23 @@
           <span class="app-logo"><img src="../assets/logo-openai.svg" alt="" width="30" height="30"></span>
           <h2 class="app-nome" id="app-chatgpt">ChatGPT</h2>
         </div>
-        <a class="botao" href="codex://new?prompt=Adicione%20o%20marketplace%20Criadores-do-Futuro%2Fsofia-plugins%20e%20instale%20a%20sofia-br%40sofia-plugins.%20Depois%20me%20diga%20a%20vers%C3%A3o%20instalada.">No app</a>
-        <p class="depois">Abre o Codex no app do ChatGPT no computador, com o pedido escrito. Aperte Enter.</p>
-        <details class="aviso">
-          <summary class="botao secundario">No navegador <span class="em-breve">Em breve</span></summary>
-          <p>No chatgpt.com a Sofia ainda não aparece para instalar. Ela chega lá quando for publicada na loja de plugins da OpenAI. Por enquanto, instale pelo app do ChatGPT no computador. <a href="https://chatgpt.com/download" target="_blank" rel="noopener noreferrer">Baixar o app do ChatGPT</a></p>
-        </details>
+        <a class="botao" href="codex://plugins/install/sofia-br?marketplace=sofia-plugins" data-copiar="Criadores-do-Futuro/sofia-plugins" data-aviso="aviso-chatgpt" data-guia="chatgpt">Copiar e abrir o ChatGPT</a>
+        <p class="copiado-aviso" id="aviso-chatgpt" role="status" data-texto="Endereço copiado. Agora siga os passos abaixo."></p>
+        <figure class="guia" data-guia="chatgpt"
+          data-descricao="Animação do app do ChatGPT: clique em Plugins, depois em Adicionar e em Adicionar um marketplace, cole o endereço em Origem, clique em Adicionar marketplace e, na Sofia, em Instalar plugin."
+          data-plugins="Plugins" data-adicionar="Adicionar" data-criar="Criar plugin" data-item="Adicionar um marketplace"
+          data-titulo="Adicionar marketplace de plugins" data-origem="Origem" data-endereco="Criadores-do-Futuro/sofia-plugins"
+          data-colar="Colar" data-enviar="Adicionar marketplace" data-cancelar="Cancelar" data-instalar="Instalar plugin" data-instalado="Instalado"
+          data-legenda="Assim fica no app do ChatGPT" data-pausar="Pausar" data-continuar="Continuar"></figure>
+        <ol class="passos" data-guia-passos="chatgpt">
+          <li>Clique em <strong>Plugins</strong>, no menu do lado</li>
+          <li>Clique em <strong>Adicionar</strong> e em <strong>Adicionar um marketplace</strong></li>
+          <li>Em <strong>Origem</strong>, cole o endereço e clique em <strong>Adicionar marketplace</strong></li>
+          <li>Na <strong>Sofia</strong>, clique em <strong>Instalar plugin</strong></li>
+        </ol>
+        <p class="depois">O endereço, se precisar copiar de novo:</p>
+        <div class="comando"><code>Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+        <p class="depois">Funciona no app do ChatGPT para computador. <a href="https://chatgpt.com/download" target="_blank" rel="noopener noreferrer">Baixar o app</a></p>
       </section>
     </div>
 
@@ -78,5 +96,6 @@
     Sofia é um produto da Academia Criadores do Futuro · <a href="https://plataforma.academiacriadoresdofuturo.com.br/sofia">Sobre, privacidade e termos</a> · <a href="../">Outros idiomas</a>
   </footer>
   <script src="../assets/copiar.js"></script>
+  <script src="../assets/guia.js"></script>
 </body>
 </html>
