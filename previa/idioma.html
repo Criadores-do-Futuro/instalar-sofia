@@ -987,6 +987,7 @@ const T = {
 };
 
 const $ = s => document.querySelector(s);
+document.querySelector("main").classList.add("com-js");
 const st = { ui: "pt", idioma: null, lugar: null };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const itens = arr => arr.map(([a, b]) => "<li>" + esc(a) + "<small>" + esc(b) + "</small></li>").join("");
