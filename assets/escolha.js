@@ -61,6 +61,26 @@
     });
   });
 
+  // Botão que abre o Claude ou o ChatGPT no navegador (data-navegador). Às vezes o celular não deixa abrir o link,
+  // por exemplo na cópia desta página publicada no claude.ai, que mostra "Não é possível abrir este link aqui".
+  // Se a página continua na frente depois de 2,5 segundos, abrimos a ajuda com o endereço para colar no navegador.
+  main.querySelectorAll("a[data-navegador]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var saiu = false;
+      function marcar() { saiu = true; }
+      window.addEventListener("blur", marcar, { once: true });
+      document.addEventListener("visibilitychange", marcar, { once: true });
+      setTimeout(function () {
+        if (saiu || document.hidden) return;
+        var caixa = a.closest("[data-so]");
+        var ajuda = caixa && caixa.querySelector(".f-abriu-app");
+        if (!ajuda || ajuda.open) return;
+        ajuda.open = true;
+        ajuda.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+      }, 2500);
+    });
+  });
+
   // "Mandar esta página para o computador": o menu de compartilhar do celular; sem ele, copia o link.
   main.querySelectorAll("[data-enviar]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -80,6 +100,8 @@
 // No iPhone, o endereço já leva a exceção oficial (no_universal_links) e fica no navegador.
 (function () {
   if (!/Android/i.test(navigator.userAgent || "")) return;
+  // Dentro de outra página (como a cópia no claude.ai), links que não começam com https não abrem. Fica o normal.
+  try { if (window.self !== window.top) return; } catch (e) { return; }
   document.querySelectorAll("a[data-navegador]").forEach(function (a) {
     var url = a.href.split("#")[0];
     var semEsquema = url.replace(/^https:\/\//, "");
